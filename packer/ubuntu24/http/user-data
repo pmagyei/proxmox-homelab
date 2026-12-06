@@ -37,4 +37,5 @@ autoinstall:
     - curtin in-target --target=/target -- env DEBIAN_FRONTEND=noninteractive apt-get install -y qemu-guest-agent man-db manpages manpages-dev manpages-posix lvm2 xfsprogs e2fsprogs acl attr vim tmux net-tools iproute2 ufw curl wget tree bash-completion
   #  - curtin in-target --target=/target -- apt-get install -y -t ${VERSION_CODENAME}-backports cockpit
   #  - curtin in-target --target=/target -- apt-get install -y tree
-    - curtin in-target --target=/target -- apt-get upgrade -y
+  #  - curtin in-target --target=/target -- apt-get upgrade -y
+    - curtin in-target --target=/target -- env DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold"

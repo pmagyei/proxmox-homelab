@@ -39,7 +39,7 @@ source "proxmox-iso" "ubuntu24" {
   scsi_controller          = "virtio-scsi-pci"
   
   disks {
-    disk_size    = "20G"
+    disk_size    = "16G"
     format       = "raw"
     type         = "scsi"
     storage_pool = "Synology-nfs"
@@ -99,7 +99,7 @@ build {
       "        name: e*",
       "      dhcp4: true",
       "      dhcp-identifier: mac",
-      "      dhcp6: true",
+      "      optional: true",
       "      accept-ra: true",
       "EOF",
       "mv /tmp/99-dual-stack.yaml /etc/netplan/99-dual-stack.yaml",
